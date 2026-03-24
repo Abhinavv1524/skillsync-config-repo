@@ -1,0 +1,147 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+
+      routes:
+
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/users/**
+        - id: user-service-docs
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/v3/api-docs/user-service
+          filters:
+            - RewritePath=/v3/api-docs/user-service, /api/users/v3/api-docs
+
+
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/api/auth/**
+        - id: auth-service-docs
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/v3/api-docs/auth-service
+          filters:
+            - RewritePath=/v3/api-docs/auth-service, /api/auth/v3/api-docs
+
+
+        - id: mentor-service
+          uri: lb://MENTOR-SERVICE
+          predicates:
+            - Path=/api/mentors/**
+        - id: mentor-service-docs
+          uri: lb://MENTOR-SERVICE
+          predicates:
+            - Path=/v3/api-docs/mentor-service
+          filters:
+            - RewritePath=/v3/api-docs/mentor-service, /api/mentors/v3/api-docs
+
+
+        - id: skill-service
+          uri: lb://SKILL-SERVICE
+          predicates:
+            - Path=/api/skills/**
+        - id: skill-service-docs
+          uri: lb://SKILL-SERVICE
+          predicates:
+            - Path=/v3/api-docs/skill-service
+          filters:
+            - RewritePath=/v3/api-docs/skill-service, /api/skills/v3/api-docs
+
+
+        - id: session-service
+          uri: lb://SESSION-SERVICE
+          predicates:
+            - Path=/api/sessions/**
+        - id: session-service-docs
+          uri: lb://SESSION-SERVICE
+          predicates:
+            - Path=/v3/api-docs/session-service
+          filters:
+            - RewritePath=/v3/api-docs/session-service, /api/sessions/v3/api-docs
+
+
+        - id: review-service
+          uri: lb://REVIEW-SERVICE
+          predicates:
+            - Path=/api/reviews/**
+        - id: review-service-docs
+          uri: lb://REVIEW-SERVICE
+          predicates:
+            - Path=/v3/api-docs/review-service
+          filters:
+            - RewritePath=/v3/api-docs/review-service, /api/reviews/v3/api-docs
+
+
+        - id: group-service
+          uri: lb://GROUP-SERVICE
+          predicates:
+            - Path=/api/groups/**
+        - id: group-service-docs
+          uri: lb://GROUP-SERVICE
+          predicates:
+            - Path=/v3/api-docs/group-service
+          filters:
+            - RewritePath=/v3/api-docs/group-service, /api/groups/v3/api-docs
+
+
+        - id: notification-service
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/api/notifications/**
+        - id: notification-service-docs
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/v3/api-docs/notification-service
+          filters:
+            - RewritePath=/v3/api-docs/notification-service, /api/notifications/v3/api-docs
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+jwt:
+  secret: my-super-secure-jwt-secret-key-1234567890
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    urls:
+      - name: auth-service
+        url: /v3/api-docs/auth-service
+      - name: user-service
+        url: /v3/api-docs/user-service
+      - name: session-service
+        url: /v3/api-docs/session-service
+      - name: review-service
+        url: /v3/api-docs/review-service
+      - name: mentor-service
+        url: /v3/api-docs/mentor-service
+      - name: skill-service
+        url: /v3/api-docs/skill-service
+      - name: group-service
+        url: /v3/api-docs/group-service
+      - name: notification-service
+        url: /v3/api-docs/notification-service
